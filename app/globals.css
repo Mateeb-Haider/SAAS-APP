@@ -1,5 +1,8 @@
 @import "tailwindcss";
 @import "tw-animate-css";
+@import "./theme.css";
+@import "./landing.css";
+@import "./session.css";
 
 @custom-variant dark (&:is(.dark *));
 
@@ -88,11 +91,11 @@ body {
 }
 
 .dark {
-  --background: oklch(0.16 0.02 255);
+  --background: oklch(0.165 0.035 268);
   --foreground: oklch(0.985 0 0);
-  --card: oklch(0.23 0.02 255);
+  --card: oklch(0.215 0.04 268);
   --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.205 0 0);
+  --popover: oklch(0.215 0.04 268);
   --popover-foreground: oklch(0.985 0 0);
   --primary: oklch(0.72 0.12 258);
   --primary-foreground: oklch(0.19 0.03 255);
