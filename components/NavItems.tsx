@@ -1,6 +1,7 @@
 "use client";
 
 import { cn } from "@/lib/utils";
+import { useAuth } from "@clerk/nextjs";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import {
@@ -11,13 +12,16 @@ import {
   SelectValue,
 } from "./ui/select";
 
-const navItems = [
+const allNavItems = [
   { label: "Home", href: "/" },
+  { label: "Dashboard", href: "/dashboard", signedInOnly: true },
   { label: "Companions", href: "/companions" },
   { label: "My Journey", href: "/my-journey" },
 ];
 const NavItems = () => {
   const pathname = usePathname();
+  const { isSignedIn } = useAuth();
+  const navItems = allNavItems.filter((item) => !item.signedInOnly || isSignedIn);
   const router = useRouter();
 
   const activePath =

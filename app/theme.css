@@ -1,0 +1,136 @@
+/* ==========================================================================
+   Theme support shared by every page: logo, theme menu, dark-mode fixes.
+   Dark mode is the `.dark` class on <html>, set by app/layout.tsx and ThemeToggle.
+   ========================================================================== */
+
+:root {
+  --brand-mark-from: #2b6cb0;
+  --brand-mark-to: #5b5cf0;
+  --brand-word: #10162f;
+}
+.dark {
+  --brand-mark-from: #7aa7ff;
+  --brand-mark-to: #b69cff;
+  --brand-word: #f3f5ff;
+}
+
+/* Smooth colour change while switching themes, without animating anything else. */
+.theme-switching,
+.theme-switching *,
+.theme-switching *::before,
+.theme-switching *::after {
+  transition: background-color 0.35s ease, border-color 0.35s ease, color 0.35s ease, fill 0.35s ease !important;
+}
+
+/* ---------- Logo ---------- */
+
+.brand-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+.brand-logo-mark {
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+  filter: drop-shadow(0 6px 14px rgba(59, 79, 216, 0.28));
+}
+.brand-logo-word {
+  font-size: 21px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  color: var(--brand-word);
+}
+.brand-logo-accent {
+  background: linear-gradient(100deg, var(--brand-mark-from), var(--brand-mark-to));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+@media (max-width: 420px) {
+  .brand-logo { gap: 8px; }
+  .brand-logo-mark { width: 30px; height: 30px; }
+  .brand-logo-word { font-size: 18px; }
+}
+@media (max-width: 480px) {
+  .navbar .brand-logo-word { display: none; }
+}
+
+/* ---------- Theme toggle ---------- */
+
+.theme-toggle { position: relative; }
+.theme-toggle-btn {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--background);
+  color: var(--foreground);
+  cursor: pointer;
+  transition: border-color 0.2s, background-color 0.2s, transform 0.2s;
+}
+.theme-toggle-btn:hover { border-color: color-mix(in srgb, var(--primary) 40%, transparent); transform: translateY(-1px); }
+.theme-toggle-btn svg { transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1); }
+.theme-toggle-btn:hover svg { transform: rotate(-18deg); }
+@media (max-width: 640px) {
+  .theme-toggle-btn { width: 36px; height: 36px; border-radius: 10px; }
+}
+
+.theme-menu {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 8px);
+  z-index: 60;
+  min-width: 156px;
+  padding: 6px;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  background: var(--popover);
+  color: var(--popover-foreground);
+  box-shadow: 0 20px 44px -18px rgba(10, 15, 34, 0.45);
+  animation: theme-menu-in 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.theme-menu-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 9px 10px;
+  border-radius: 9px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  text-align: left;
+}
+.theme-menu-item:hover { background: var(--muted); }
+.theme-menu-item.is-active { color: var(--primary); }
+.theme-menu-check { margin-left: auto; font-size: 12px; }
+@keyframes theme-menu-in {
+  from { opacity: 0; transform: translateY(-6px) scale(0.97); }
+  to { opacity: 1; transform: none; }
+}
+
+/* ---------- Dark-mode fixes for existing app pages ---------- */
+
+.dark .navbar { background-color: color-mix(in srgb, var(--background) 86%, transparent); }
+
+/* Subject cards keep their pastel colours, so their text must stay dark. */
+.dark .companion-card,
+.dark .hero-preview {
+  color: #10162f;
+  border-color: transparent;
+}
+.dark .companion-card .text-foreground\/80,
+.dark .hero-preview .text-foreground\/80,
+.dark .hero-preview .text-foreground\/75 { color: rgba(16, 22, 47, 0.78); }
+.dark .hero-preview-icon,
+.dark .hero-preview-footer { background-color: rgba(255, 255, 255, 0.85); color: #10162f; }
+.dark .hero-preview-action { background-color: #10162f; color: #fff; }
+
+/* Black mic icon sits straight on the dark page background. */
+.dark .btn-mic img { filter: invert(1); }
+
+/* Bordered stat boxes on My Journey used a hard black border. */
+.dark .border-black { border-color: var(--border); }
